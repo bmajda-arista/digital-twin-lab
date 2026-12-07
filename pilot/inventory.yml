@@ -1,0 +1,18 @@
+---
+version: 1
+vars:
+  ansible_user: admin
+  mcp_password_env: EOS_MCP_PASSWORD
+  mcp_validate_certs: false
+
+hosts:
+  spine-1:
+    ansible_host: 172.16.3.3
+    ansible_network_os: eos
+  spine-2:
+    ansible_host: 172.16.3.2
+    ansible_network_os: eos
+
+groups:
+  spines:
+    hosts: [spine-1, spine-2]

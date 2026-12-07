@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "eos": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@aristanetworks/eos-mcp-server",
+        "serve",
+        "--inventory",
+        "./pilot/inventory.yml"
+      ]
+    }
+  }
+}

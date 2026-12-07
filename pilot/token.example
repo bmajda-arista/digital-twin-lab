@@ -1,0 +1,3 @@
+# Paste your CVaaS service account token here and save this file as "token" (without .example).
+# Generate the token in CloudVision portal: Settings > Service Accounts > Generate Token.
+# The "token" file is ignored by git — your secret will not be committed.
