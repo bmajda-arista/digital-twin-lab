@@ -9,11 +9,16 @@ ok()    { printf '\033[1;32m[OK]\033[0m    %s\n' "$1"; }
 warn()  { printf '\033[1;33m[WARN]\033[0m  %s\n' "$1"; }
 fail()  { printf '\033[1;31m[FAIL]\033[0m  %s\n' "$1"; exit 1; }
 
-# ── 1. Docker ────────────────────────────────────────────────
-info "Checking Docker..."
-if ! command -v docker &>/dev/null; then
-    fail "Docker is not installed. Install it first: https://docs.docker.com/engine/install/"
+# ── 1. Containerlab + Docker ────────────────────────────────
+info "Checking Containerlab..."
+if command -v clab &>/dev/null; then
+    ok "Containerlab already installed ($(clab version 2>/dev/null | grep -oP 'version: \K\S+' || echo 'unknown'))"
+else
+    info "Installing Containerlab (with Docker if needed)..."
+    curl -sL https://containerlab.dev/setup | sudo -E bash -s "all"
+    ok "Containerlab installed"
 fi
+
 if ! docker info &>/dev/null; then
     fail "Docker daemon is not running. Start it and re-run this script."
 fi
@@ -28,17 +33,7 @@ if ! docker images --format '{{.Repository}}:{{.Tag}}' | grep -q "^${CEOS_IMAGE}
 fi
 ok "cEOS image found"
 
-# ── 3. Containerlab ─────────────────────────────────────────
-info "Checking Containerlab..."
-if command -v clab &>/dev/null; then
-    ok "Containerlab already installed ($(clab version 2>/dev/null | grep -oP 'version: \K\S+' || echo 'unknown'))"
-else
-    info "Installing Containerlab..."
-    bash -c "$(curl -sL https://get.containerlab.dev)"
-    ok "Containerlab installed"
-fi
-
-# ── 4. Node.js 24+ (for EOS MCP server) ────────────────────
+# ── 3. Node.js 24+ (for EOS MCP server) ────────────────────
 info "Checking Node.js..."
 NEED_NODE=false
 if command -v node &>/dev/null; then
@@ -60,7 +55,7 @@ if [ "$NEED_NODE" = true ]; then
     ok "Node.js $(node -v) installed"
 fi
 
-# ── 5. CVaaS token ──────────────────────────────────────────
+# ── 4. CVaaS token ──────────────────────────────────────────
 info "Checking CVaaS token..."
 NEED_TOKEN=false
 

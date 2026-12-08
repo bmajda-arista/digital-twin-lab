@@ -23,8 +23,10 @@ topology:
         # =====================
         spine-1:
             mgmt-ipv4: 172.16.3.3
+            startup-config: init-configs/spine-1.cfg
         spine-2:
             mgmt-ipv4: 172.16.3.2
+            startup-config: init-configs/spine-2.cfg
 
     links:
         # ========================================
