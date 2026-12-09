@@ -1,6 +1,5 @@
 # Containerlab state directories (recreated by clab deploy)
-pilot/clab-pilot/
-full/clab-campus-dc/
+**/clab-*/
 
 # Claude Code local settings
 .claude/settings.local.json

@@ -59,8 +59,8 @@ fi
 info "Checking CVaaS token..."
 NEED_TOKEN=false
 
-if [ -f "$SCRIPT_DIR/pilot/token" ] && [ -s "$SCRIPT_DIR/pilot/token" ] && \
-   [ -f "$SCRIPT_DIR/full/token" ] && [ -s "$SCRIPT_DIR/full/token" ]; then
+if [ -f "$SCRIPT_DIR/single-pod-pilot/token" ] && [ -s "$SCRIPT_DIR/single-pod-pilot/token" ] && \
+   [ -f "$SCRIPT_DIR/single-pod-dc-campus/token" ] && [ -s "$SCRIPT_DIR/single-pod-dc-campus/token" ]; then
     ok "CVaaS tokens already in place"
 else
     NEED_TOKEN=true
@@ -80,9 +80,9 @@ if [ "$NEED_TOKEN" = true ]; then
         fail "No token provided. Re-run setup.sh when you have your token."
     fi
 
-    printf '%s' "$CVAAS_TOKEN" > "$SCRIPT_DIR/pilot/token"
-    printf '%s' "$CVAAS_TOKEN" > "$SCRIPT_DIR/full/token"
-    ok "Token saved to pilot/token and full/token"
+    printf '%s' "$CVAAS_TOKEN" > "$SCRIPT_DIR/single-pod-pilot/token"
+    printf '%s' "$CVAAS_TOKEN" > "$SCRIPT_DIR/single-pod-dc-campus/token"
+    ok "Token saved to single-pod-pilot/token and single-pod-dc-campus/token"
 fi
 
 # ── Summary ─────────────────────────────────────────────────
@@ -91,8 +91,8 @@ echo "┌───────────────────────�
 echo "│  Setup complete!                                           │"
 echo "│                                                            │"
 echo "│  Deploy a lab:                                             │"
-echo "│    Pilot (2 nodes):   sudo clab deploy -t pilot/topology.clab.yml  │"
-echo "│    Full  (27 nodes):  sudo clab deploy -t full/topology.clab.yml   │"
+echo "│    Pilot (2 nodes):   sudo clab deploy -t single-pod-pilot/topology.clab.yml      │"
+echo "│    Full  (29 nodes):  sudo clab deploy -t single-pod-dc-campus/topology.clab.yml │"
 echo "│                                                            │"
 echo "│  Use with Claude Code:                                     │"
 echo "│    export EOS_MCP_PASSWORD=admin                           │"

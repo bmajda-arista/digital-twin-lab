@@ -1,0 +1,3 @@
+[submodule "switch-interface-maps"]
+	path = switch-interface-maps
+	url = https://github.com/aristanetworks/switch-interface-maps.git

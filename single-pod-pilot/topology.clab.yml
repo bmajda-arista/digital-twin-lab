@@ -1,0 +1,108 @@
+---
+name: single-pod-pilot
+prefix: ""
+
+mgmt:
+    network: single_pod_pilot_mgmt
+    ipv4-subnet: 172.16.3.0/24
+
+topology:
+    kinds:
+        arista_ceos:
+            image: ceos:4.37.0F
+            binds:
+              - interface_mapping.json:/mnt/flash/EosIntfMapping.json:ro
+              - token:/mnt/flash/cv-onboarding-token:ro
+
+    defaults:
+        kind: arista_ceos
+
+    nodes:
+        # =====================
+        # SPINE (DCS-7050CX3-32C-F)
+        # =====================
+        spine-1:
+            mgmt-ipv4: 172.16.3.3
+            startup-config: init-configs/spine-1.cfg
+            binds:
+              - ../switch-interface-maps/Datacenter/DCS-7050CX3-32C_EosIntfMapping.json:/mnt/flash/EosIntfMapping.json:ro
+        spine-2:
+            mgmt-ipv4: 172.16.3.2
+            startup-config: init-configs/spine-2.cfg
+            binds:
+              - ../switch-interface-maps/Datacenter/DCS-7050CX3-32C_EosIntfMapping.json:/mnt/flash/EosIntfMapping.json:ro
+
+    links:
+        # ========================================
+        # SPINE MLAG peer-link (2x100G DAC)
+        # ========================================
+        - endpoints: [ "spine-1:eth1", "spine-2:eth1" ]
+        - endpoints: [ "spine-1:eth2", "spine-2:eth2" ]
+
+        # ========================================
+        # Unused ports — DCS-7050CX3-32C (eth3-eth34)
+        # ========================================
+        - endpoints: [ "spine-1:eth3", "host:s1-eth3" ]
+        - endpoints: [ "spine-1:eth4", "host:s1-eth4" ]
+        - endpoints: [ "spine-1:eth5", "host:s1-eth5" ]
+        - endpoints: [ "spine-1:eth6", "host:s1-eth6" ]
+        - endpoints: [ "spine-1:eth7", "host:s1-eth7" ]
+        - endpoints: [ "spine-1:eth8", "host:s1-eth8" ]
+        - endpoints: [ "spine-1:eth9", "host:s1-eth9" ]
+        - endpoints: [ "spine-1:eth10", "host:s1-eth10" ]
+        - endpoints: [ "spine-1:eth11", "host:s1-eth11" ]
+        - endpoints: [ "spine-1:eth12", "host:s1-eth12" ]
+        - endpoints: [ "spine-1:eth13", "host:s1-eth13" ]
+        - endpoints: [ "spine-1:eth14", "host:s1-eth14" ]
+        - endpoints: [ "spine-1:eth15", "host:s1-eth15" ]
+        - endpoints: [ "spine-1:eth16", "host:s1-eth16" ]
+        - endpoints: [ "spine-1:eth17", "host:s1-eth17" ]
+        - endpoints: [ "spine-1:eth18", "host:s1-eth18" ]
+        - endpoints: [ "spine-1:eth19", "host:s1-eth19" ]
+        - endpoints: [ "spine-1:eth20", "host:s1-eth20" ]
+        - endpoints: [ "spine-1:eth21", "host:s1-eth21" ]
+        - endpoints: [ "spine-1:eth22", "host:s1-eth22" ]
+        - endpoints: [ "spine-1:eth23", "host:s1-eth23" ]
+        - endpoints: [ "spine-1:eth24", "host:s1-eth24" ]
+        - endpoints: [ "spine-1:eth25", "host:s1-eth25" ]
+        - endpoints: [ "spine-1:eth26", "host:s1-eth26" ]
+        - endpoints: [ "spine-1:eth27", "host:s1-eth27" ]
+        - endpoints: [ "spine-1:eth28", "host:s1-eth28" ]
+        - endpoints: [ "spine-1:eth29", "host:s1-eth29" ]
+        - endpoints: [ "spine-1:eth30", "host:s1-eth30" ]
+        - endpoints: [ "spine-1:eth31", "host:s1-eth31" ]
+        - endpoints: [ "spine-1:eth32", "host:s1-eth32" ]
+        - endpoints: [ "spine-1:eth33", "host:s1-eth33" ]
+        - endpoints: [ "spine-1:eth34", "host:s1-eth34" ]
+        - endpoints: [ "spine-2:eth3", "host:s2-eth3" ]
+        - endpoints: [ "spine-2:eth4", "host:s2-eth4" ]
+        - endpoints: [ "spine-2:eth5", "host:s2-eth5" ]
+        - endpoints: [ "spine-2:eth6", "host:s2-eth6" ]
+        - endpoints: [ "spine-2:eth7", "host:s2-eth7" ]
+        - endpoints: [ "spine-2:eth8", "host:s2-eth8" ]
+        - endpoints: [ "spine-2:eth9", "host:s2-eth9" ]
+        - endpoints: [ "spine-2:eth10", "host:s2-eth10" ]
+        - endpoints: [ "spine-2:eth11", "host:s2-eth11" ]
+        - endpoints: [ "spine-2:eth12", "host:s2-eth12" ]
+        - endpoints: [ "spine-2:eth13", "host:s2-eth13" ]
+        - endpoints: [ "spine-2:eth14", "host:s2-eth14" ]
+        - endpoints: [ "spine-2:eth15", "host:s2-eth15" ]
+        - endpoints: [ "spine-2:eth16", "host:s2-eth16" ]
+        - endpoints: [ "spine-2:eth17", "host:s2-eth17" ]
+        - endpoints: [ "spine-2:eth18", "host:s2-eth18" ]
+        - endpoints: [ "spine-2:eth19", "host:s2-eth19" ]
+        - endpoints: [ "spine-2:eth20", "host:s2-eth20" ]
+        - endpoints: [ "spine-2:eth21", "host:s2-eth21" ]
+        - endpoints: [ "spine-2:eth22", "host:s2-eth22" ]
+        - endpoints: [ "spine-2:eth23", "host:s2-eth23" ]
+        - endpoints: [ "spine-2:eth24", "host:s2-eth24" ]
+        - endpoints: [ "spine-2:eth25", "host:s2-eth25" ]
+        - endpoints: [ "spine-2:eth26", "host:s2-eth26" ]
+        - endpoints: [ "spine-2:eth27", "host:s2-eth27" ]
+        - endpoints: [ "spine-2:eth28", "host:s2-eth28" ]
+        - endpoints: [ "spine-2:eth29", "host:s2-eth29" ]
+        - endpoints: [ "spine-2:eth30", "host:s2-eth30" ]
+        - endpoints: [ "spine-2:eth31", "host:s2-eth31" ]
+        - endpoints: [ "spine-2:eth32", "host:s2-eth32" ]
+        - endpoints: [ "spine-2:eth33", "host:s2-eth33" ]
+        - endpoints: [ "spine-2:eth34", "host:s2-eth34" ]

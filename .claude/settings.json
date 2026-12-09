@@ -7,7 +7,7 @@
         "@aristanetworks/eos-mcp-server",
         "serve",
         "--inventory",
-        "./pilot/inventory.yml"
+        "./single-pod-pilot/inventory.yml"
       ]
     }
   }

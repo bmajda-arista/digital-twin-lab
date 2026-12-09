@@ -6,8 +6,8 @@ Containerlab-based digital twin of an Arista campus + data center network with C
 
 | Lab | Nodes | Description |
 |-----|-------|-------------|
-| **pilot** | 2 | MLAG spine pair — quick start, low resources |
-| **full** | 27 | Campus DC fabric — 2 spines, 7 IDFs, 4 DC leafs, 2 DC access switches |
+| **single-pod-pilot** | 2 | MLAG spine pair — quick start, low resources |
+| **single-pod-dc-campus** | 29 | Campus DC fabric — 2 spines, 7 IDFs, 4 DC leafs, 2 DC access switches |
 
 ## Requirements
 
@@ -19,7 +19,7 @@ Containerlab-based digital twin of an Arista campus + data center network with C
 ## Quick Start
 
 ```bash
-git clone https://github.com/bmajda-arista/digital-twin-lab.git
+git clone --recurse-submodules https://github.com/bmajda-arista/digital-twin-lab.git
 cd digital-twin-lab
 
 # Import cEOS image (if not already in Docker)
@@ -29,8 +29,8 @@ docker import cEOS64-lab-4.37.0F.tar.xz ceos:4.37.0F
 ./setup.sh
 
 # Deploy a lab
-sudo clab deploy -t pilot/topology.clab.yml    # 2 nodes
-sudo clab deploy -t full/topology.clab.yml     # 27 nodes
+sudo clab deploy -t single-pod-pilot/topology.clab.yml       # 2 nodes
+sudo clab deploy -t single-pod-dc-campus/topology.clab.yml  # 29 nodes
 ```
 
 ## Claude Code Integration
@@ -46,33 +46,32 @@ claude
 
 ```bash
 # Inspect running lab
-sudo clab inspect -t pilot/topology.clab.yml
+sudo clab inspect -t single-pod-pilot/topology.clab.yml
 
 # SSH to a node
 ssh admin@spine-1
 
 # Save configs before destroying
-sudo clab save -t pilot/topology.clab.yml
+sudo clab save -t single-pod-pilot/topology.clab.yml
 
 # Destroy lab
-sudo clab destroy -t pilot/topology.clab.yml
+sudo clab destroy -t single-pod-pilot/topology.clab.yml
 ```
 
 ## Project Structure
 
 ```
 digital-twin-lab/
-├── setup.sh                 # Bootstrap script
-├── pilot/                   # 2-node lab
+├── setup.sh                   # Bootstrap script
+├── switch-interface-maps/     # Git submodule — Arista HW interface maps
+├── single-pod-pilot/          # 2-node lab
 │   ├── topology.clab.yml
-│   ├── init-configs/        # Startup configs (MLAG + BGP)
-│   ├── inventory.yml        # EOS MCP server inventory
-│   ├── token.example        # CVaaS token placeholder
-│   └── interface_mapping.json
-└── full/                    # 27-node lab
+│   ├── init-configs/          # Startup configs (CVaaS bootstrap + eAPI)
+│   ├── inventory.yml          # EOS MCP server inventory
+│   └── token.example          # CVaaS token placeholder
+└── single-pod-dc-campus/      # 29-node lab
     ├── topology.clab.yml
-    ├── init-configs/        # Startup configs (CVaaS bootstrap)
-    ├── generate_configs.py  # Config generator script
-    ├── token.example        # CVaaS token placeholder
-    └── interface_mapping.json
+    ├── init-configs/          # Startup configs (CVaaS bootstrap)
+    ├── generate_configs.py    # Config generator script
+    └── token.example          # CVaaS token placeholder
 ```
